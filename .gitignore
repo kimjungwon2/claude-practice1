@@ -1,0 +1,6 @@
+# IntelliJ (Java/JPA 미사용 — 잔재 무시)
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

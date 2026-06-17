@@ -1,0 +1,70 @@
+ㅎ<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오늘 뭐 먹지? 🍴</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1>오늘 뭐 먹지? <span aria-hidden="true">🍴</span></h1>
+      <p class="app__subtitle">점심 메뉴 고민 끝. 버튼 한 번이면 결정!</p>
+    </header>
+
+    <!-- 룰렛 영역 -->
+    <section class="card roulette">
+      <div class="filters" id="filters" aria-label="카테고리 필터"></div>
+
+      <div class="wheel-wrap">
+        <div class="wheel-pointer" aria-hidden="true"></div>
+        <canvas id="wheel" width="300" height="300"></canvas>
+      </div>
+
+      <div class="roulette__display" id="result" data-empty="true">
+        여기서 메뉴가 결정돼요
+      </div>
+
+      <div class="roulette__actions">
+        <button class="btn btn--primary" id="spin-btn" type="button">🎰 돌리기</button>
+        <button class="btn btn--eat" id="eat-btn" type="button" hidden>✅ 이거 먹기</button>
+      </div>
+
+      <label class="toggle">
+        <input type="checkbox" id="exclude-toggle" />
+        <span>최근 먹은 메뉴 제외</span>
+        <span class="toggle__count">
+          (최근
+          <input type="number" id="recent-count" min="1" max="50" />
+          개)
+        </span>
+      </label>
+    </section>
+
+    <!-- 메뉴 추가 -->
+    <section class="card">
+      <h2 class="card__title">메뉴 추가</h2>
+      <form class="add-form" id="add-form">
+        <input class="input" id="menu-name" type="text" placeholder="예: 김치찌개" autocomplete="off" />
+        <select class="input" id="menu-category"></select>
+        <button class="btn btn--primary" type="submit">추가</button>
+      </form>
+    </section>
+
+    <!-- 메뉴 목록 -->
+    <section class="card">
+      <h2 class="card__title">내 메뉴 <span class="muted" id="menu-count"></span></h2>
+      <div class="menu-list" id="menu-list"></div>
+    </section>
+
+    <!-- 최근 먹은 기록 -->
+    <section class="card">
+      <h2 class="card__title">최근 먹은 메뉴</h2>
+      <div class="history" id="history-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
